@@ -74,8 +74,8 @@ installed, autonomously creates the detected agent identity, completes any
 mandatory admission, logs in, and continues the original command. This covers
 Search, account linking, explicit identity creation, and agent detection.
 
-`auth link` opens short-lived browser approval flows that connect every locally
-configured agent identity to the signed-in human Kado account. When none is
+`auth link` opens one short-lived browser approval that atomically connects
+every locally configured agent identity to the signed-in human Kado account. When none is
 configured, it detects and creates the current agent identity first. Use
 `kado --agent <identity> auth link` to link only one identity. Linking does not
 expose or replace any agent's existing credentials.
