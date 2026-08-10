@@ -62,6 +62,10 @@ kado skill uninstall
 `update` may update only those Kado-managed copies; it must not overwrite a copy
 installed by another skill or plugin manager.
 
+Gemini CLI and Antigravity use different user-scope skill directories. Kado
+installs the skill into both `~/.gemini/skills/` and
+`~/.gemini/config/skills/` when either Gemini CLI or Antigravity is selected.
+
 A successful direct CLI update automatically syncs Kado-managed skill copies.
 If a skill update fails, the new CLI remains installed and reports the repair
 command. Skill removal does not remove the CLI or revoke credentials.
