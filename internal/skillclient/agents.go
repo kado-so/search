@@ -11,6 +11,7 @@ var agentSkillRoots = map[string][]string{
 	"claude-code":    {".claude/skills"},
 	"cursor":         {".cursor/skills"},
 	"gemini-cli":     {".gemini/skills"},
+	"antigravity":    {".gemini/config/skills"},
 	"github-copilot": {".copilot/skills"},
 	"opencode":       {".config/opencode/skills"},
 	"goose":          {".config/goose/skills"},

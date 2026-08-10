@@ -70,9 +70,11 @@ func (manager Manager) Install(
 		}
 		agents = append(agents, options.CurrentAgent)
 	}
+	agents = expandSkillAgents(agents)
 	others := DetectInstalledAgents(manager.HomeDir, options.CurrentAgent)
+	others = excludeStrings(others, agents)
 	if options.All {
-		agents = append(agents, others...)
+		agents = append(agents, expandSkillAgents(others)...)
 	}
 	agents = uniqueStrings(agents)
 	registry, err := readRegistry(manager.ConfigDir)
@@ -165,7 +167,7 @@ func (manager Manager) Uninstall(agents []string, all bool) ([]Installation, err
 		return nil, err
 	}
 	selected := make(map[string]struct{})
-	for _, agent := range agents {
+	for _, agent := range expandSkillAgents(agents) {
 		selected[agent] = struct{}{}
 	}
 	var removed, retained []Installation
@@ -422,6 +424,33 @@ func uniqueStrings(values []string) []string {
 		}
 		seen[value] = struct{}{}
 		output = append(output, value)
+	}
+	return output
+}
+
+func expandSkillAgents(values []string) []string {
+	output := append([]string(nil), values...)
+	for _, value := range values {
+		switch value {
+		case "gemini-cli":
+			output = append(output, "antigravity")
+		case "antigravity":
+			output = append(output, "gemini-cli")
+		}
+	}
+	return uniqueStrings(output)
+}
+
+func excludeStrings(values, excluded []string) []string {
+	blocked := make(map[string]struct{}, len(excluded))
+	for _, value := range excluded {
+		blocked[value] = struct{}{}
+	}
+	output := make([]string, 0, len(values))
+	for _, value := range values {
+		if _, found := blocked[value]; !found {
+			output = append(output, value)
+		}
 	}
 	return output
 }
